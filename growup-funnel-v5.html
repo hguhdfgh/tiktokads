@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GrowUp — حساب TikTok Agency ما ينغلقش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════ DESIGN SYSTEM ═══════════ */
+:root{
+  --bg:#080B12;--bg2:#0E1320;--bg3:#141B2A;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);
+  --text:#F0F2F5;--text2:#9BA3B5;--text3:#5C6478;
+  --accent:#00F2EA;--accent2:#00C4BD;
+  --accent-bg:rgba(0,242,234,0.10);
+  --green:#34D399;--red:#F8716B;--amber:#FBB351;
+  --font-display:'Space Grotesk','Inter',sans-serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono','Consolas',monospace;
+  --r:12px;--r2:8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--bg)}
+button{cursor:pointer;font-family:inherit;border:none;background:none;font-size:inherit}
+input{font-family:inherit;font-size:16px;color:var(--text)}
+.container{width:100%;padding:0 20px}@media(min-width:520px){.container{max-width:480px;margin:0 auto}}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+.nav-wa{display:flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.20);border-radius:50px;color:var(--green);font-size:12px;font-weight:600}
+.nav-wa-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.hero{padding:120px 0 48px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,0,80,0.08);border:1px solid rgba(255,0,80,0.20);border-radius:50px;font-size:11px;font-weight:600;color:#FF0050;margin-bottom:20px}
+.hero-badge .dot{width:5px;height:5px;background:#FF0050;border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:var(--font-display);font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-0.5px;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:14px;color:var(--text2);margin-bottom:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:16px 24px;border-radius:var(--r);font-size:15px;font-weight:600;transition:all .2s}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0A0D14;box-shadow:0 4px 20px rgba(0,242,234,0.15)}
+.btn-accent:active{transform:scale(0.98)}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2);margin-top:8px}
+.btn-ghost:active{background:var(--bg2)}
+
+.survey-section{padding:16px 0 32px}
+.survey-header{text-align:center;margin-bottom:20px}
+.survey-header p{font-size:11px;color:var(--text3)}
+.progress-dots{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.progress-dot{width:12px;height:12px;border-radius:50%;background:var(--border2);transition:all .3s ease}
+.progress-dot.done{background:var(--accent)}.progress-dot.current{background:var(--accent);box-shadow:0 0 8px rgba(0,242,234,0.40)}
+.survey-questions{position:relative;min-height:180px}
+.survey-q{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(16px);pointer-events:none;transition:all .3s ease}
+.survey-q.active{opacity:1;transform:translateX(0);pointer-events:all;position:relative}
+.survey-q.done{opacity:0;transform:translateX(-16px);pointer-events:none;position:absolute}
+.q-label{font-size:20px;font-weight:600;color:var(--text);margin-bottom:20px;line-height:1.3}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-opt{width:100%;padding:16px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);text-align:right;font-size:15px;font-weight:500;color:var(--text2);display:flex;align-items:center;gap:10px;transition:all .15s}
+.q-opt:active{border-color:var(--accent);background:rgba(0,242,234,0.08);color:var(--accent)}
+.q-opt.selected{border-color:var(--accent);background:rgba(0,242,234,0.08);color:var(--accent)}
+.q-opt-emoji{font-size:20px;flex-shrink:0}
+
+.form-section{opacity:0;max-height:0;overflow:hidden;transition:all .4s ease}
+.form-section.visible{opacity:1;max-height:400px;padding:20px 0 32px}
+.form-input{width:100%;padding:16px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);font-size:16px;text-align:right;transition:all .15s}
+.form-input:focus{outline:none;border-color:var(--accent)}
+.form-input::placeholder{color:var(--text3)}.form-input.error{border-color:var(--red);animation:shake .4s ease}
+.form-hint{font-size:11px;color:var(--text3);margin:6px 0 16px}.form-privacy{text-align:center;font-size:11px;color:var(--text3);margin-top:8px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.thankyou{display:none;text-align:center;padding:32px 0 64px;animation:fadeIn .4s ease}
+.thankyou.visible{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.thankyou-icon{font-size:48px;display:block;margin-bottom:16px}
+.thankyou h2{font-family:var(--font-display);font-size:20px;margin-bottom:6px}
+.thankyou p{color:var(--text2);font-size:14px;margin-bottom:8px}
+
+.exit-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.80);display:none;align-items:center;justify-content:center;padding:20px}
+.exit-overlay.active{display:flex}
+.exit-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:32px 24px;max-width:360px;width:100%;text-align:center}
+.exit-modal h3{font-size:20px;margin-bottom:8px}.exit-modal p{color:var(--text2);font-size:14px;margin-bottom:20px}
+.float-dash{position:fixed;bottom:20px;right:20px;z-index:150;width:44px;height:44px;background:var(--bg2);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text2);box-shadow:0 4px 16px rgba(0,0,0,0.4);cursor:pointer}
+.float-dash:active{background:var(--bg3);color:var(--accent)}
+
+/* Dashboard */
+.dashboard{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+.dashboard.active{display:flex}
+.dash-header{position:sticky;top:0;z-index:10;padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2)}
+.dash-header h2{font-size:16px;font-weight:600}
+.dash-tabs{display:flex;gap:0;padding:12px 20px 0;background:var(--bg)}
+.dash-tab{padding:10px 20px;border-radius:var(--r2) var(--r2) 0 0;font-size:12px;font-weight:600;color:var(--text3);border:1px solid transparent;border-bottom:none}
+.dash-tab.active{background:var(--bg2);color:var(--accent);border-color:var(--border)}
+.dash-body{padding:20px;flex:1;max-width:600px;margin:0 auto;width:100%}
+.dash-panel{display:none}.dash-panel.active{display:block}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+@media(min-width:520px){.dash-stats{grid-template-columns:repeat(4,1fr)}}
+.dash-stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:14px}
+.dash-stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.dash-stat-num{font-family:var(--font-mono);font-size:18px;font-weight:600}
+.bar-row{margin-bottom:10px}.bar-row-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px;color:var(--text2)}
+.bar-row-label strong{color:var(--text)}.bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.lead-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:16px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.lead-card:active{background:var(--bg3)}
+.lead-card-info{flex:1;min-width:0}.lead-card-name{font-weight:600;font-size:14px;color:var(--text);margin-bottom:2px}
+.lead-card-meta{font-size:11px;color:var(--text3)}.lead-card-score{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+.lead-card-status{padding:4px 10px;border-radius:50px;font-size:10px;font-weight:600;white-space:nowrap}
+.lead-card-status.won{background:rgba(52,211,153,0.12);color:var(--green)}.lead-card-status.lost{background:rgba(248,113,107,0.12);color:var(--red)}
+.lead-card-status.active{background:rgba(0,242,234,0.08);color:var(--accent)}
+.insight{background:var(--bg3);border-right:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:8px;font-size:12px;color:var(--text2);line-height:1.5}
+.insight.warn{border-right-color:var(--amber)}.insight strong{color:var(--text)}
+.modal-overlay{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,0.80);display:none;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:24px;max-width:360px;width:100%}
+.modal-box h3{font-size:16px;margin-bottom:16px}.modal-box input,.modal-box select{width:100%;padding:12px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);margin-bottom:10px;font-size:14px}
+.modal-box label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px}
+.refresh-btn{font-size:11px;color:var(--text3);padding:4px 10px;border:1px solid var(--border2);border-radius:50px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="container">
+  <span class="nav-logo">Grow<span>Up</span></span>
+  <a href="https://wa.me/213559722770" target="_blank" class="nav-wa"><span class="nav-wa-dot"></span> واتساب</a>
+</div></nav>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> 3 حسابات متبقية هذا الأسبوع</div>
+    <h1>حساب TikTok Agency <em>ما ينغلقش</em> — بضمان 6 أشهر</h1>
+    <p class="hero-sub">أصلي · باسمك · شركة فرنسية</p>
+    <button class="btn btn-accent" id="heroCta" onclick="scrollToSurvey()">📱 احصل على حسابك الآن</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('surveySection').scrollIntoView({behavior:'smooth'})">أو جاوب 4 أسئلة سريعة ←</button>
+  </section>
+
+  <section class="survey-section" id="surveySection">
+    <div class="survey-header"><p>🎁 أكمل التقييم ← دليل TikTok Ads مجاني</p></div>
+    <div class="progress-dots" id="progressDots"><div class="progress-dot current"></div><div class="progress-dot"></div><div class="progress-dot"></div><div class="progress-dot"></div></div>
+    <div class="survey-questions" id="surveyQuestions">
+      <div class="survey-q active" data-q="0"><div class="q-label">شنو دورك؟</div><div class="q-options">
+        <button class="q-opt" onclick="answerQ(0,0)"><span class="q-opt-emoji">🏪</span> صاحب متجر</button>
+        <button class="q-opt" onclick="answerQ(0,1)"><span class="q-opt-emoji">🧑‍💻</span> مسوق مستقل</button>
+        <button class="q-opt" onclick="answerQ(0,2)"><span class="q-opt-emoji">🏢</span> مدير وكالة</button>
+        <button class="q-opt" onclick="answerQ(0,3)"><span class="q-opt-emoji">🎓</span> جديد في المجال</button>
+      </div></div>
+      <div class="survey-q" data-q="1"><div class="q-label">جربت TikTok Ads؟</div><div class="q-options">
+        <button class="q-opt" onclick="answerQ(1,0)"><span class="q-opt-emoji">🎯</span> جربت ونجحت</button>
+        <button class="q-opt" onclick="answerQ(1,1)"><span class="q-opt-emoji">⚠️</span> جربت وواجهت مشاكل</button>
+        <button class="q-opt" onclick="answerQ(1,2)"><span class="q-opt-emoji">📺</span> جربت منصات أخرى</button>
+        <button class="q-opt" onclick="answerQ(1,3)"><span class="q-opt-emoji">🆕</span> أول مرة</button>
+      </div></div>
+      <div class="survey-q" data-q="2"><div class="q-label">كم ميزانية إعلاناتك شهرياً؟</div><div class="q-options">
+        <button class="q-opt" onclick="answerQ(2,0)"><span class="q-opt-emoji">💎</span> +10 ملايين <span style="font-size:11px;color:var(--text3)">(+5,000$)</span></button>
+        <button class="q-opt" onclick="answerQ(2,1)"><span class="q-opt-emoji">💰</span> 2 – 10 ملايين <span style="font-size:11px;color:var(--text3)">(1,000$ – 5,000$)</span></button>
+        <button class="q-opt" onclick="answerQ(2,2)"><span class="q-opt-emoji">📈</span> 400 ألف – 2 مليون <span style="font-size:11px;color:var(--text3)">(200$ – 1,000$)</span></button>
+        <button class="q-opt" onclick="answerQ(2,3)"><span class="q-opt-emoji">🔹</span> أقل من 400 ألف</button>
+      </div></div>
+      <div class="survey-q" data-q="3"><div class="q-label">متى تبدأ؟</div><div class="q-options">
+        <button class="q-opt" onclick="answerQ(3,0)"><span class="q-opt-emoji">⚡</span> فوراً — جاهز الآن</button>
+        <button class="q-opt" onclick="answerQ(3,1)"><span class="q-opt-emoji">📅</span> هذا الأسبوع</button>
+        <button class="q-opt" onclick="answerQ(3,2)"><span class="q-opt-emoji">🗓️</span> هذا الشهر</button>
+        <button class="q-opt" onclick="answerQ(3,3)"><span class="q-opt-emoji">🔍</span> فقط أستكشف</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="form-section" id="formSection">
+    <input type="tel" class="form-input" id="leadPhone" placeholder="رقم هاتفك للواتساب" inputmode="numeric" autocomplete="tel" dir="ltr" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+    <div class="form-hint">10 أرقام كحد أقصى</div>
+    <button class="btn btn-accent" id="btnSubmit" onclick="submitForm()">📱 تواصل معي واتساب ←</button>
+    <p class="form-privacy">🔒 للتواصل فقط. لا نشارك بياناتك.</p>
+  </section>
+
+  <section class="thankyou" id="thankyouSection">
+    <span class="thankyou-icon">✅</span><h2>تم — فتحنا لك واتساب</h2>
+    <p id="thankyouMsg">تأكد من إرسال الرسالة — سنرد عليك خلال دقائق.</p>
+    <button class="btn btn-ghost" id="waFallbackBtn" style="display:none;margin:8px 0" onclick="manualWhatsApp()">📱 افتح واتساب يدوياً</button>
+    <button class="btn btn-ghost" onclick="shareReferral()" style="margin-top:16px">📤 شارك صديق — اربح 1000 دج</button>
+  </section>
+</main>
+
+<button class="float-dash" onclick="toggleDashboard()">⚙️</button>
+
+<div class="exit-overlay" id="exitOverlay"><div class="exit-modal">
+  <span style="font-size:40px;display:block;margin-bottom:12px">⏳</span><h3>انتظر — قبل ما تخرج</h3><p>تقييم مجاني في 30 ثانية. بدون التزام.</p>
+  <button class="btn btn-accent" onclick="closeExitAndSurvey()">📱 ابدأ التقييم</button>
+  <button class="btn btn-ghost" onclick="document.getElementById('exitOverlay').classList.remove('active')">لا شكراً</button>
+</div></div>
+
+<div class="modal-overlay" id="actionModal"><div class="modal-box">
+  <h3 id="modalTitle">تحديث المرحلة</h3><div id="actionBtns"></div>
+  <div id="modalWonFields" style="display:none"><label>قيمة البيع ($)</label><input type="number" id="wonAmount" placeholder="300"><label>الباقة</label><select id="wonPackage"><option value="basic">Basic</option><option value="pro">Pro</option><option value="vip">VIP</option></select><label>عدد الحسابات</label><input type="number" id="wonAccounts" value="1" min="1"></div>
+  <div id="modalLostFields" style="display:none"><label>سبب الخسارة</label><select id="lostReason"><option>السعر مرتفع</option><option>وجد منافس أرخص</option><option>غير جاد</option><option>لا يحتاج الخدمة حالياً</option><option>لم يعد يرد</option><option>مشكلة تقنية</option><option>أخرى</option></select></div>
+  <button class="btn btn-accent" style="margin-top:12px" onclick="confirmAction()">✅ تأكيد</button>
+  <button class="btn btn-ghost" style="margin-top:6px" onclick="closeModal()">إلغاء</button>
+</div></div>
+
+<!-- Dashboard -->
+<div class="dashboard" id="dashboard">
+  <div class="dash-header"><h2>GrowUp</h2><div style="display:flex;gap:8px;align-items:center"><button class="refresh-btn" onclick="R()">🔄 تحديث</button><button class="btn btn-ghost" style="width:auto;padding:6px 14px;font-size:12px;margin:0" onclick="toggleDashboard()">إغلاق</button></div></div>
+  <div class="dash-tabs">
+    <button class="dash-tab active" onclick="switchTab('revenue',this)">💰 Revenue</button>
+    <button class="dash-tab" onclick="switchTab('pipeline',this)">📋 Pipeline</button>
+    <button class="dash-tab" onclick="switchTab('insights',this)">🤖 Insights</button>
+  </div>
+  <div class="dash-body">
+    <div class="dash-panel active" id="panelRevenue"><div class="dash-stats" id="revStats"></div><div style="margin-bottom:20px"><div class="bar-row"><div class="bar-row-label"><span>الإيرادات حسب المصدر</span></div></div><div id="revBySource"></div></div><div id="revKPIs" style="font-size:12px;color:var(--text2);display:flex;flex-direction:column;gap:4px"></div></div>
+    <div class="dash-panel" id="panelPipeline"><div class="dash-stats" id="pipeStats"></div><div id="leadCards"></div></div>
+    <div class="dash-panel" id="panelInsights"><div id="aiInsights"></div><div style="margin-top:16px"><div class="bar-row"><div class="bar-row-label"><span>🔻 قمع التحويل</span></div></div><div id="funnelBars"></div></div><div style="margin-top:16px"><div class="bar-row"><div class="bar-row-label"><span>🗺️ الولايات</span></div></div><div id="geoBars"></div></div></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════ SUPABASE CONFIG — استبدل بالبيانات بتاعك ═══════════ */
+const SUPABASE_URL = 'https://jwsutfcvtpnhilezyfwo.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3c3V0ZmN2dHBuaGlsZXp5ZndvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MTQ2ODQsImV4cCI6MjA5Nzk5MDY4NH0.pmxsAPHSjM9EzUDcfdEfqy38eImvLLtmumO8u71oSOo';
+
+/* ═══════════ APP CONFIG ═══════════ */
+const WA = '213559722770';
+const DASH_HASH = 'd9e4d4f3fa965278e76f5406ae668c13e8b4d6be8b47cee45248762a24ae300e';
+
+/* ═══════════ SUPABASE API ═══════════ */
+async function SB(path, opts={}){
+  const res = await fetch(SUPABASE_URL+'/rest/v1/'+path, {
+    headers: {apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json', Prefer: opts.prefer||'return=representation'},
+    ...opts
+  });
+  if(!res.ok) throw new Error(await res.text());
+  if(res.status===204) return null;
+  return res.json();
+}
+const SBget = (table, q) => SB(table+'?select=*'+(q||'')+'&order=created_at.desc');
+const SBadd = (table, data) => SB(table, {method:'POST', body:JSON.stringify(data)});
+const SBupdate = (table, id, data) => SB(table+'?id=eq.'+id, {method:'PATCH', body:JSON.stringify(data)});
+
+/* ═══════════ QUALITY ═══════════ */
+const QS=[[75,40,100,10],[100,80,40,10],[100,65,35,10],[100,70,30,0]];
+const QL=[['صاحب متجر','مسوق مستقل','مدير وكالة','جديد'],['جرب ونجح','جرب وواجه مشاكل','منصات أخرى','أول مرة'],['+10 ملايين','2-10 ملايين','400ألف-2مليون','أقل من 400ألف'],['فوراً','هذا الأسبوع','هذا الشهر','يستكشف']];
+function Q(ans){const i=QS[1][ans[1]],p=QS[2][ans[2]],u=QS[3][ans[3]],m=Math.round(QS[0][ans[0]]*0.5);const s=Math.round(i*.35+p*.30+u*.25+m*.10);let c,r;if(s>=70){c='hot';r='جاهز للشراء';}else if(s>=40){c='warm';r='مهتم';}else{c='cold';r='يستكشف';}if(ans[2]===0&&ans[3]===0)r='🔥 أولوية قصوى';if(ans[1]===0)r='🎯 أسهل إغلاق';return{intent:i,power:p,urgency:u,maturity:m,score:s,classification:c,reason:r};}
+
+/* ═══════════ STATE ═══════════ */
+let A=[-1,-1,-1,-1],ST=0,WC='',pAction=null,pLead=null;
+
+/* ═══════════ TRACK ═══════════ */
+function T(e,l){console.log('📊',e,l||'')}
+function S(){const r=document.referrer||'';if(r.includes('tiktok'))return'tiktok';if(r.includes('facebook')||r.includes('fb.com'))return'facebook';if(r.includes('instagram'))return'instagram';if(r.includes('google'))return'google';return'direct';}
+
+/* ═══════════ SURVEY ═══════════ */
+function scrollToSurvey(){document.getElementById('surveySection').scrollIntoView({behavior:'smooth'});T('cta');if(!ST){ST=Date.now();T('survey_start');}}
+function answerQ(qi,oi){A[qi]=oi;const q=document.querySelectorAll('.survey-q')[qi];q.querySelectorAll('.q-opt').forEach((o,i)=>o.classList.toggle('selected',i===oi));setTimeout(()=>{if(qi<3)advanceQ(qi);else showForm();},250);}
+function advanceQ(f){const d=document.querySelectorAll('.progress-dot'),qs=document.querySelectorAll('.survey-q');d[f].classList.remove('current');d[f].classList.add('done');d[f+1].classList.add('current');qs[f].classList.remove('active');qs[f].classList.add('done');qs[f+1].classList.add('active');}
+function showForm(){document.querySelectorAll('.progress-dot').forEach(d=>{d.classList.remove('current');d.classList.add('done')});document.getElementById('formSection').classList.add('visible');setTimeout(()=>document.getElementById('formSection').scrollIntoView({behavior:'smooth',block:'center'}),100);const q=Q(A);document.getElementById('btnSubmit').textContent=(q.classification==='hot'?'📱 احصل على حسابك الآن':q.classification==='warm'?'📱 احجز استشارة مجانية':'📱 احصل على دليل TikTok Ads')+' ←';}
+
+/* ═══════════ PHONE ═══════════ */
+function NP(r){let d=r.replace(/[\s\-\.\(\)\+]/g,'');if(d.startsWith('213'))d=d.slice(3);if(d[0]==='0')d=d.slice(1);return'+213'+d;}
+function IP(r){const d=r.replace(/\D/g,'');return d.length>=9&&d.length<=10&&/^0?[5-7]/.test(d);}
+
+/* ═══════════ SUBMIT ═══════════ */
+async function submitForm(){
+  const pe=document.getElementById('leadPhone'),ph=pe.value.trim(),hi=document.querySelector('.form-hint');
+  if(!ph||ph.length<8){pe.classList.add('error');hi.textContent='⚠️ أدخل رقم هاتفك';hi.style.color='var(--red)';pe.focus();setTimeout(()=>pe.classList.remove('error'),400);return;}
+  if(!IP(ph)){pe.classList.add('error');hi.textContent='⚠️ رقم غير صحيح';hi.style.color='var(--red)';pe.focus();setTimeout(()=>pe.classList.remove('error'),400);return;}
+  const cp=NP(ph),q=Q(A),src=S();
+  document.getElementById('btnSubmit').disabled=true;document.getElementById('btnSubmit').textContent='...⏳';
+
+  /* Save to Supabase */
+  const lead = {
+    name:cp, phone:cp, q1:QL[0][A[0]], q2:QL[1][A[1]], q3:QL[2][A[2]], q4:QL[3][A[3]],
+    intent_score:q.intent, power_score:q.power, urgency_score:q.urgency, maturity_score:q.maturity,
+    quality_score:q.score, classification:q.classification, reason:q.reason, status:'new', source:src
+  };
+  try { await SBadd('leads', lead); } catch(e){ console.warn('Supabase save failed, using localStorage fallback'); let L=JSON.parse(localStorage.getItem('gv5_leads')||'[]');L.push({...lead,id:'local_'+Date.now(),created_at:new Date().toISOString()});localStorage.setItem('gv5_leads',JSON.stringify(L)); }
+
+  document.getElementById('formSection').classList.remove('visible');
+  setTimeout(()=>{document.getElementById('thankyouSection').classList.add('visible');document.getElementById('thankyouSection').scrollIntoView({behavior:'smooth'});document.getElementById('thankyouMsg').textContent=q.classification==='hot'?'جاهزين — سنتواصل معك فوراً.':'سنرد عليك خلال دقائق.';openWA(cp,q);},350);
+}
+
+/* ═══════════ WHATSAPP ═══════════ */
+function openWA(ph,q){
+  let m='GrowUp 📩\n\n📱 '+ph+'\n⭐ '+q.score+'/95 — '+(q.classification==='hot'?'🔥 Hot Lead':q.classification==='warm'?'🌤️ Warm Lead':'❄️ Cold Lead')+'\n💡 '+q.reason+'\n\n📋 الإجابات:\n  1️⃣ '+QL[0][A[0]]+'\n  2️⃣ '+QL[1][A[1]]+'\n  3️⃣ '+QL[2][A[2]]+'\n  4️⃣ '+QL[3][A[3]]+'\n\n📎 '+S();
+  WC='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  const w=window.open(WC,'_blank');
+  setTimeout(()=>{const fb=document.getElementById('waFallbackBtn');if(fb){fb.style.display='block';fb.innerHTML='📱 افتح واتساب يدوياً — '+WA;}},1000);
+}
+function manualWhatsApp(){if(WC)window.open(WC,'_blank');}
+
+/* ═══════════ DASHBOARD ═══════════ */
+function toggleDashboard(){
+  const db=document.getElementById('dashboard');
+  if(db.classList.contains('active')){db.classList.remove('active');return;}
+  const p=prompt('🔐 أدخل كلمة السر للدخول إلى لوحة التحكم:');
+  if(!p)return;
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(p)).then(hash=>{
+    const hex=Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===DASH_HASH){db.classList.add('active');R();}
+    else{alert('❌ كلمة سر غير صحيحة');}
+  });
+}
+function switchTab(t,btn){document.querySelectorAll('.dash-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.dash-panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('panel'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');}
+
+async function R(){
+  let L=[],SL=[];
+  /* Fetch from Supabase, fallback to localStorage */
+  try { L=await SBget('leads'); SL=await SBget('sales'); } catch(e){ console.warn('Supabase fetch failed, using localStorage'); L=JSON.parse(localStorage.getItem('gv5_leads')||'[]'); SL=JSON.parse(localStorage.getItem('gv5_sales')||'[]'); }
+
+  const TOTAL=L.length||1,won=L.filter(l=>l.status==='won').length,lost=L.filter(l=>l.status==='lost').length;
+  const rev=SL.reduce((s,sl)=>s+(sl.amount||0),0),prof=SL.reduce((s,sl)=>s+(sl.profit||0),0);
+
+  document.getElementById('revStats').innerHTML=
+    '<div class="dash-stat"><div class="dash-stat-label">الإيرادات</div><div class="dash-stat-num" style="color:var(--accent)">$'+rev.toLocaleString()+'</div></div>'+
+    '<div class="dash-stat"><div class="dash-stat-label">الأرباح</div><div class="dash-stat-num" style="color:var(--green)">$'+prof.toLocaleString()+'</div></div>'+
+    '<div class="dash-stat"><div class="dash-stat-label">المبيعات</div><div class="dash-stat-num">'+SL.length+'</div></div>'+
+    '<div class="dash-stat"><div class="dash-stat-label">Leads</div><div class="dash-stat-num">'+L.length+'</div></div>';
+
+  document.getElementById('revKPIs').innerHTML='<span>ROAS ≈ '+(SL.length>0?Math.round(rev/(SL.length*12))+'x':'—')+' · AOV $'+(SL.length?Math.round(rev/SL.length):'—')+' · Won '+(L.length?Math.round(won/L.length*100):0)+'%</span>';
+
+  const srcs=['tiktok','facebook','instagram','google','direct'],srcL={tiktok:'TikTok',facebook:'Facebook',instagram:'Instagram',google:'Google',direct:'مباشر'};
+  document.getElementById('revBySource').innerHTML=srcs.map(s=>{const r=SL.filter(sl=>sl.source===s).reduce((a,sl)=>a+(sl.amount||0),0);const pct=rev>0?Math.round(r/rev*100):0;return'<div class="bar-row"><div class="bar-row-label"><span>'+srcL[s]+'</span><strong>$'+r.toLocaleString()+'</strong></div><div class="bar"><div class="bar-fill" style="width:'+pct+'%;background:'+(s==='tiktok'?'var(--accent)':'var(--text3)')+'"></div></div></div>';}).join('');
+
+  const sts=['new','contacted','qualified','negotiation','won','lost'],stL={new:'🆕 جديد',contacted:'📞 اتصل',qualified:'✅ مؤهل',negotiation:'💰 تفاوض',won:'🏆 Won',lost:'❌ Lost'};
+  document.getElementById('pipeStats').innerHTML=sts.map(s=>'<div class="dash-stat"><div class="dash-stat-label">'+stL[s]+'</div><div class="dash-stat-num">'+L.filter(l=>l.status===s).length+'</div></div>').join('');
+
+  document.getElementById('leadCards').innerHTML=L.length===0?'<div style="color:var(--text3);text-align:center;padding:40px">لا يوجد عملاء بعد</div>':L.map(l=>{
+    const bc=l.classification==='hot'?'🔥 ':l.classification==='warm'?'🌤️ ':'❄️ ';
+    return'<div class="lead-card" onclick="openAction(\''+l.id+'\',\''+(l.status||'new')+'\')"><div class="lead-card-info"><div class="lead-card-name">'+bc+(l.name||'—')+'</div><div class="lead-card-meta">'+(l.source||'—')+' · '+(l.created_at?new Date(l.created_at).toLocaleDateString('ar-DZ'):'')+'</div></div><div class="lead-card-score">'+(l.quality_score||0)+'</div><div class="lead-card-status '+(l.status==='won'?'won':l.status==='lost'?'lost':'active')+'">'+(stL[l.status]||'جديد')+'</div></div>';
+  }).join('');
+
+  const wils={};L.forEach(l=>{const w=l.wilaya||'غير محدد';wils[w]=(wils[w]||0)+1;});
+  document.getElementById('geoBars').innerHTML=Object.entries(wils).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,c])=>'<div class="bar-row"><div class="bar-row-label"><span>'+w+'</span><strong>'+c+'</strong></div><div class="bar"><div class="bar-fill" style="width:'+Math.round(c/TOTAL*100)+'%;background:var(--text3)"></div></div></div>').join('')||'<div style="color:var(--text3);font-size:12px;padding:8px">لا توجد بيانات ولايات</div>';
+
+  document.getElementById('funnelBars').innerHTML=[['👁️ زوار',TOTAL,100],['💰 مبيعات',SL.length,Math.round(SL.length/TOTAL*100)]].map(([l,v,p])=>'<div class="bar-row"><div class="bar-row-label"><span>'+l+'</span><strong>'+v+' ('+p+'%)</strong></div><div class="bar"><div class="bar-fill" style="width:'+Math.min(p,100)+'%;background:var(--accent)"></div></div></div>').join('');
+
+  const bestSrc=srcs.reduce((b,s)=>{const r=L.filter(l=>l.source===s).length?L.filter(l=>l.source===s&&l.status==='won').length/L.filter(l=>l.source===s).length:0;return r>b.rate?{src:s,rate:r}:b;},{src:'',rate:0});
+  const lostL=L.filter(l=>l.status==='lost');const lostR={};lostL.forEach(l=>{const r=l.notes||'غير محدد';lostR[r]=(lostR[r]||0)+1;});const topL=Object.entries(lostR).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('aiInsights').innerHTML=
+    '<div class="insight"><strong>💡 أفضل شريحة:</strong> وكالة + ميزانية +10M + جاهز فوراً = أعلى تحويل</div>'+
+    (bestSrc.src?'<div class="insight"><strong>📈 أفضل مصدر:</strong> '+srcL[bestSrc.src]+' — معدل Won '+(bestSrc.rate*100).toFixed(0)+'%</div>':'')+
+    (topL?'<div class="insight warn"><strong>⚠️ أكبر سبب خسارة:</strong> '+topL[0]+' ('+topL[1]+' صفقة)</div>':'')+
+    '<div class="insight"><strong>⏱️</strong> الرد خلال 3 دقائق = 4x احتمال إغلاق</div>';
+}
+
+/* ═══════════ PIPELINE ACTIONS ═══════════ */
+function openAction(id,st){
+  pLead=id;pAction=null;
+  document.getElementById('modalWonFields').style.display='none';
+  document.getElementById('modalLostFields').style.display='none';
+  document.getElementById('modalTitle').textContent='تحديث المرحلة';
+  const actions=st!=='won'&&st!=='lost'?[{act:'contacted',label:'📞 اتصل'},{act:'qualified',label:'✅ مؤهل'},{act:'negotiation',label:'💰 تفاوض'},{act:'won',label:'🏆 Won'},{act:'lost',label:'❌ Lost'}]:[];
+  document.getElementById('actionBtns').innerHTML=actions.map(a=>'<button class="btn btn-ghost" style="margin-bottom:6px" onclick="doAction(\''+a.act+'\')">'+a.label+'</button>').join('');
+  document.getElementById('actionModal').classList.add('active');
+}
+function doAction(act){
+  const btns=document.getElementById('actionBtns');if(btns)btns.innerHTML='';
+  if(act==='won'){pAction='won';document.getElementById('modalTitle').textContent='💰 تسجيل البيع';document.getElementById('modalWonFields').style.display='block';}
+  else if(act==='lost'){pAction='lost';document.getElementById('modalTitle').textContent='❌ سبب الخسارة';document.getElementById('modalLostFields').style.display='block';}
+  else { updateLeadStatus(act); }
+}
+async function confirmAction(){
+  if(pAction==='won'){
+    const amt=parseInt(document.getElementById('wonAmount').value)||300,pkg=document.getElementById('wonPackage').value,accts=parseInt(document.getElementById('wonAccounts').value)||1;
+    const lead=Lcache.find(l=>l.id===pLead);
+    await updateLeadStatus('won');
+    try { await SBadd('sales',{lead_id:pLead,package:pkg,account_count:accts,amount:amt,profit:amt-(50*accts),source:lead?lead.source:'',created_at:new Date().toISOString()}); } catch(e){ let SL=JSON.parse(localStorage.getItem('gv5_sales')||'[]');SL.push({id:'local_'+Date.now(),lead_id:pLead,package:pkg,account_count:accts,amount:amt,profit:amt-(50*accts),source:lead?lead.source:''});localStorage.setItem('gv5_sales',JSON.stringify(SL)); }
+  }else if(pAction==='lost'){
+    const reason=document.getElementById('lostReason').value;
+    await updateLeadStatus('lost',reason);
+  }
+  closeModal();R();
+}
+async function updateLeadStatus(st,notes){
+  try { await SBupdate('leads',pLead,{status:st,notes:notes||''}); } catch(e){ let L=JSON.parse(localStorage.getItem('gv5_leads')||'[]');const i=L.findIndex(l=>l.id===pLead);if(i>=0){L[i].status=st;if(notes)L[i].notes=notes;localStorage.setItem('gv5_leads',JSON.stringify(L));} }
+}
+function closeModal(){document.getElementById('actionModal').classList.remove('active');pLead=null;pAction=null;document.getElementById('modalWonFields').style.display='none';document.getElementById('modalLostFields').style.display='none';document.getElementById('actionBtns').innerHTML='';}
+let Lcache=[];
+
+/* ═══════════ EXIT + REFERRAL ═══════════ */
+let exitShown=false;
+document.addEventListener('mouseout',e=>{if(!exitShown&&e.clientY<10&&!document.getElementById('thankyouSection').classList.contains('visible')){exitShown=true;document.getElementById('exitOverlay').classList.add('active');}});
+setTimeout(()=>{if(!exitShown&&!document.getElementById('thankyouSection').classList.contains('visible')&&A[3]<0){exitShown=true;document.getElementById('exitOverlay').classList.add('active');}},25000);
+function closeExitAndSurvey(){document.getElementById('exitOverlay').classList.remove('active');scrollToSurvey();}
+function shareReferral(){window.open('https://wa.me/?text='+encodeURIComponent('لقيت خدمة حسابات وكالات TikTok مضمونة 6 أشهر — GrowUp. جرب التقييم المجاني واربح 1000 دج:')+'%20'+encodeURIComponent(location.href),'_blank');}
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('heroCta')?.addEventListener('click',function(e){if(!e._h){e._h=true;scrollToSurvey();}});
+  document.getElementById('btnSubmit')?.addEventListener('click',function(e){if(!e._h){e._h=true;submitForm();}});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='d'&&!e.ctrlKey&&!e.metaKey&&document.activeElement===document.body){e.preventDefault();toggleDashboard();}
+    if(e.key==='Escape'){['dashboard','exitOverlay','actionModal'].forEach(id=>{const el=document.getElementById(id);if(el&&el.classList.contains('active')){if(id==='dashboard')document.getElementById('dashboard').classList.remove('active');else el.classList.remove('active');}});}
+  });
+});
+</script>
+</body>
+</html>
